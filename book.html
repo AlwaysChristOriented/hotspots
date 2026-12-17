@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Hotspots stay</title>
+<meta name="claude:search" content="The Hotspots booking page. Visitors choose a hotel, room type, dates and guests, see a live price summary with taxes, enter their contact details and get a reservation reference. Two-column checkout with an illustrated hotel summary card, like a hotel reservation form.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="book">
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#ff5a36"/><circle cx="15" cy="15" r="6.5" fill="#ffd23f"/></svg>hotspots</a>
+    <nav><a href="index.html">Home</a><a href="hotels.html">Hotels</a><a href="book.html" aria-current="page">Book</a></nav>
+  </div>
+</header>
+
+<section class="band" id="bookView">
+  <div class="wrap">
+    <h1>Book your stay</h1>
+    <p class="muted">No payment now. You pay at the hotel, and you can cancel free of charge up to 48 hours before check-in.</p>
+
+    <div class="book">
+      <form class="panel" id="bk" novalidate>
+        <h3>Your stay</h3>
+        <div class="fields">
+          <label class="full">Hotel<select id="hotel"></select></label>
+          <label>Room<select id="room"></select></label>
+          <label>Guests
+            <select id="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+          </label>
+          <label>Check-in<input id="inD" type="date" required></label>
+          <label>Check-out<input id="outD" type="date" required></label>
+        </div>
+
+        <h3>Your details</h3>
+        <div class="fields">
+          <label>First name<input id="first" autocomplete="given-name" required></label>
+          <label>Last name<input id="last" autocomplete="family-name" required></label>
+          <label>Email<input id="email" type="email" autocomplete="email" required></label>
+          <label>Phone<input id="phone" type="tel" autocomplete="tel"></label>
+          <label class="full">Special requests (optional)<textarea id="notes" placeholder="Late arrival, extra bed, quiet room…"></textarea></label>
+        </div>
+
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn" type="submit" style="width:100%">Confirm reservation</button>
+      </form>
+
+      <aside class="panel summary">
+        <div class="pic" id="sumPic"></div>
+        <div class="in">
+          <h3 id="sumName" style="margin-bottom:2px"></h3>
+          <div class="muted" id="sumLoc"></div>
+          <p id="sumBlurb" style="margin:12px 0 0;font-size:15px"></p>
+          <div class="lines">
+            <div><span>Dates</span><strong id="sumDates"></strong></div>
+            <div><span>Room</span><strong id="sumRoom"></strong></div>
+            <div><span id="sumRate"></span><span id="sumSub"></span></div>
+            <div><span>Taxes and fees (12%)</span><span id="sumTax"></span></div>
+          </div>
+          <div class="total"><span>Total</span><span id="sumTotal"></span></div>
+          <p class="note">Paid at the hotel. Sample prices.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="doneView" hidden>
+  <div class="wrap done">
+    <svg viewBox="0 0 80 80" width="80" height="80" style="margin:0 auto 12px" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#ff5a36"/><path d="M24 41 l11 11 l22 -24" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1>You're booked, <span id="doneName"></span></h1>
+    <p style="margin-inline:auto">Your reservation reference</p>
+    <div class="ref" id="doneRef"></div>
+    <p id="doneText" style="margin-inline:auto"></p>
+    <p class="muted" style="margin-inline:auto">Confirmation details go to <strong id="doneEmail"></strong>.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px">
+      <button class="btn" type="button" id="again">Book another stay</button>
+      <a class="btn ghost" href="hotels.html">Browse hotels</a>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#ff5a36"/><circle cx="15" cy="15" r="6.5" fill="#ffd23f"/></svg>hotspots</a>
+      <p>Hotels in the places worth going.</p>
+      <p>© 2026 Hotspots</p>
+    </div>
+    <div><h3>Explore</h3><a href="index.html">Home</a><a href="hotels.html">Hotels</a><a href="book.html">Book a stay</a></div>
+    <div><h3>Destinations</h3><a href="hotels.html?kind=beach" data-kind="beach">Beach</a><a href="hotels.html?kind=city" data-kind="city">City</a><a href="hotels.html?kind=mountain" data-kind="mountain">Mountains</a><a href="hotels.html?kind=desert" data-kind="desert">Desert</a></div>
+    <div><h3>Help</h3><span>hello@hotspots.example</span><br><span>(555) 014-2200</span></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

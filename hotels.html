@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotspots hotels</title>
+<meta name="claude:search" content="The Hotspots hotel listings page. Visitors filter hotels by destination, type (beach, city, mountains, desert) and maximum nightly price, sort them, and pick one to book. Illustrated hotel cards on a white page with a deep teal header, like a hotel search results page.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="hotels">
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#ff5a36"/><circle cx="15" cy="15" r="6.5" fill="#ffd23f"/></svg>hotspots</a>
+    <nav><a href="index.html">Home</a><a href="hotels.html" aria-current="page">Hotels</a><a href="book.html">Book</a></nav>
+  </div>
+</header>
+
+<section class="hotband band" style="padding-block:clamp(28px,4vw,48px)">
+  <div class="wrap">
+    <h1>Hotels</h1>
+    <p id="count" style="margin:0;font-weight:600"></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap layout">
+    <aside class="filters">
+      <label>Destination or hotel<input id="q" type="search" placeholder="e.g. Lisbon" autocomplete="off"></label>
+      <div><div style="font-size:14px;font-weight:600;margin-bottom:8px">Type of stay</div><div class="chips" id="chips"></div></div>
+      <label>Max price per night: <span id="maxOut"></span><input id="max" type="range"></label>
+      <label>Sort by
+        <select id="sort">
+          <option value="rec">Recommended</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+          <option value="rating">Guest rating</option>
+        </select>
+      </label>
+      <button class="btn ghost" type="button" id="reset">Clear filters</button>
+    </aside>
+    <div>
+      <div class="grid" id="list"></div>
+      <p class="note">Hotels, prices and ratings shown are sample listings.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#ff5a36"/><circle cx="15" cy="15" r="6.5" fill="#ffd23f"/></svg>hotspots</a>
+      <p>Hotels in the places worth going.</p>
+      <p>© 2026 Hotspots</p>
+    </div>
+    <div><h3>Explore</h3><a href="index.html">Home</a><a href="hotels.html">Hotels</a><a href="book.html">Book a stay</a></div>
+    <div><h3>Destinations</h3><a href="hotels.html?kind=beach" data-kind="beach">Beach</a><a href="hotels.html?kind=city" data-kind="city">City</a><a href="hotels.html?kind=mountain" data-kind="mountain">Mountains</a><a href="hotels.html?kind=desert" data-kind="desert">Desert</a></div>
+    <div><h3>Help</h3><span>hello@hotspots.example</span><br><span>(555) 014-2200</span></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

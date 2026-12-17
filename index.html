@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotspots</title>
+<meta name="claude:search" content="Hotspots is a hotel booking website. Visitors search a destination and dates, browse trending beach, city, mountain and desert hotels, and book a room. It has a deep teal and hot coral look with an illustrated sunset coastline hero, like a travel booking site.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#ff5a36"/><circle cx="15" cy="15" r="6.5" fill="#ffd23f"/></svg>hotspots</a>
+    <nav><a href="index.html" aria-current="page">Home</a><a href="hotels.html">Hotels</a><a href="book.html">Book</a></nav>
+  </div>
+</header>
+
+<section class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Find your next hot spot</h1>
+      <p>Hand-picked hotels in the places everyone's talking about, from cliffside villas to city rooftops. Book in a minute and pay when you arrive.</p>
+      <form class="search" id="search">
+        <label class="full">Where to?<input id="dest" placeholder="City, country or hotel" autocomplete="off"></label>
+        <label>Check-in<input id="inD" type="date" required></label>
+        <label>Check-out<input id="outD" type="date" required></label>
+        <label>Guests
+          <select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+        </label>
+        <label>&nbsp;<button class="btn" type="submit">Search stays</button></label>
+      </form>
+    </div>
+
+    <div class="art">
+      <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sunset over a coastline with a white hotel on the cliff and palm trees">
+        <defs>
+          <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5f38"/><stop offset=".55" stop-color="#ffa45e"/><stop offset="1" stop-color="#ffe0a3"/></linearGradient>
+          <linearGradient id="hsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#239aa0"/><stop offset="1" stop-color="#0a3a3f"/></linearGradient>
+          <linearGradient id="hcliff" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c25a31"/><stop offset="1" stop-color="#9a4022"/></linearGradient>
+        </defs>
+        <rect width="600" height="500" fill="url(#hsky)"/>
+        <circle cx="400" cy="250" r="120" fill="#ffe6a6" opacity=".35"/>
+        <circle cx="400" cy="250" r="72" fill="#fff4cf"/>
+        <path d="M0 262 Q120 214 230 250 T470 240 Q540 232 600 246 V290 H0Z" fill="#f2a07c"/>
+        <path d="M330 290 Q420 238 520 256 Q570 262 600 276 V300 H330Z" fill="#d97a58"/>
+        <rect y="286" width="600" height="214" fill="url(#hsea)"/>
+        <rect x="350" y="304" width="100" height="5" rx="3" fill="#ffe8b2" opacity=".75"/>
+        <rect x="364" y="322" width="72" height="4" rx="2" fill="#ffe8b2" opacity=".6"/>
+        <rect x="378" y="340" width="44" height="4" rx="2" fill="#ffe8b2" opacity=".45"/>
+        <rect x="388" y="358" width="24" height="3" rx="2" fill="#ffe8b2" opacity=".35"/>
+        <path d="M455 330 l18 0 l-9 -22Z" fill="#fdf6ec"/><path d="M450 331 h28 l-4 7 h-20Z" fill="#7a3a22"/>
+        <!-- cliff -->
+        <path d="M0 230 Q60 214 130 224 Q190 232 228 262 Q252 300 246 360 Q242 430 270 500 H0Z" fill="url(#hcliff)"/>
+        <path d="M150 228 Q200 240 228 262 Q252 300 246 360 Q242 430 270 500 H210 Q196 420 204 352 Q210 290 150 228Z" fill="#7f331b" opacity=".6"/>
+        <!-- hotel -->
+        <rect x="24" y="150" width="170" height="80" fill="#fdf7ee"/>
+        <rect x="150" y="150" width="44" height="80" fill="#ebdfcd"/>
+        <rect x="54" y="108" width="110" height="44" fill="#fdf7ee"/>
+        <rect x="134" y="108" width="30" height="44" fill="#ebdfcd"/>
+        <rect x="18" y="146" width="182" height="7" fill="#e2d4c0"/>
+        <rect x="48" y="104" width="122" height="7" fill="#e2d4c0"/>
+        <g fill="#ffd36e">
+          <rect x="40" y="166" width="16" height="18" rx="2"/><rect x="68" y="166" width="16" height="18" rx="2"/><rect x="96" y="166" width="16" height="18" rx="2"/><rect x="124" y="166" width="16" height="18" rx="2"/>
+          <rect x="40" y="198" width="16" height="18" rx="2"/><rect x="96" y="198" width="16" height="18" rx="2"/><rect x="124" y="198" width="16" height="18" rx="2"/>
+          <rect x="68" y="120" width="16" height="18" rx="2"/><rect x="96" y="120" width="16" height="18" rx="2"/>
+        </g>
+        <rect x="68" y="198" width="16" height="18" rx="2" fill="#e8d7c0"/>
+        <rect x="36" y="236" width="130" height="12" rx="6" fill="#5fd0d6"/>
+        <!-- beach -->
+        <path d="M300 500 Q420 410 600 420 V500Z" fill="#f6d59f"/>
+        <path d="M400 500 Q500 450 600 456 V500Z" fill="#e6bb7e"/>
+        <path d="M300 500 Q420 410 600 420" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/>
+        <!-- umbrella -->
+        <path d="M470 460 v-48" stroke="#4a3426" stroke-width="4"/>
+        <path d="M430 418 Q470 380 510 418Z" fill="#ff5a36"/><path d="M470 381 Q490 395 510 418 H470Z" fill="#d8401f"/>
+        <rect x="486" y="452" width="46" height="8" rx="4" fill="#ffd23f"/>
+        <!-- palms -->
+        <path d="M560 500 C560 430 548 370 520 316" stroke="#4a3426" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M520 316 q-60 -8 -88 24 q46 -14 88 -24 q-20 -52 -70 -60 q42 18 70 60 q30 -46 82 -46 q-52 6 -82 46 q62 -6 86 30 q-40 -22 -86 -30Z" fill="#1d5f4b"/>
+        <path d="M520 316 q30 -46 82 -46 q-52 6 -82 46Z" fill="#2b7a5f"/>
+        <!-- price pin -->
+        <g transform="translate(150 70)">
+          <rect x="0" y="0" width="150" height="46" rx="12" fill="#ffffff"/>
+          <path d="M20 46 l10 12 l10 -12Z" fill="#ffffff"/>
+          <text x="14" y="20" font-family="Inter,sans-serif" font-size="12" fill="#4b5d5a">Blue Hour Villas</text>
+          <text x="14" y="38" font-family="Outfit,sans-serif" font-weight="800" font-size="16" fill="#0c3b40">$290 / night</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Trending this week</h2>
+        <p class="muted" style="margin:0">The highest-rated stays on Hotspots right now.</p>
+      </div>
+      <a class="btn ghost" href="hotels.html">See all hotels</a>
+    </div>
+    <div class="grid" id="trending"></div>
+    <p class="note">Hotels, prices and ratings shown are sample listings.</p>
+  </div>
+</section>
+
+<section class="hotband band">
+  <div class="wrap">
+    <h2>Pick your kind of heat</h2>
+    <p>Sand between your toes, a skyline at night, fresh snow or desert stars.</p>
+    <div class="kinds" id="kinds"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Booking takes a minute</h2>
+    <div class="steps" style="margin-top:24px">
+      <div><h3>Search</h3><p class="muted">Tell us where and when. We show stays that fit your dates and group.</p></div>
+      <div><h3>Choose</h3><p class="muted">Compare prices, ratings and amenities, then pick your room.</p></div>
+      <div><h3>Reserve</h3><p class="muted">Confirm with your name and email. Nothing to pay until you check in.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#ff5a36"/><circle cx="15" cy="15" r="6.5" fill="#ffd23f"/></svg>hotspots</a>
+      <p>Hotels in the places worth going.</p>
+      <p>© 2026 Hotspots</p>
+    </div>
+    <div><h3>Explore</h3><a href="index.html">Home</a><a href="hotels.html">Hotels</a><a href="book.html">Book a stay</a></div>
+    <div><h3>Destinations</h3><a href="hotels.html?kind=beach" data-kind="beach">Beach</a><a href="hotels.html?kind=city" data-kind="city">City</a><a href="hotels.html?kind=mountain" data-kind="mountain">Mountains</a><a href="hotels.html?kind=desert" data-kind="desert">Desert</a></div>
+    <div><h3>Help</h3><span>hello@hotspots.example</span><br><span>(555) 014-2200</span></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
